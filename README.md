@@ -1,72 +1,396 @@
-# CBB
-CBB超级套利免费版
-# 软件简介
-CBB超级套利免费版是一款加密货币对冲套利软件，支持各主流交易所的现货vs现货，永续vs永续以及现货vs永续的对冲套利。
-## 硬件要求
-需要拥有独立的公网IP的服务器，可在亚马逊云、阿里云、腾讯云等租用符合特定网络(如可直接访问交易所官网)要求的服务器<br/>
-操作系统：centos 7.x或centos 8.x<br/>
-最低硬件：2核2G
-## 软件安装
-使用PuTTY或其他SSH管理软件连接并登录您的服务器，在命令行中输入如下代码，耐心等待服务器下载安装包并自动安装。
+# CBB超级套利免费版
+
+<div align="center">
+
+### 🔥 专业级加密货币量化套利系统
+
+[![GitHub](https://img.shields.io/badge/GitHub-CBB超级套利-blue?style=for-the-badge&logo=github)](https://github.com/cbbquant/shdfree)
+[![License](https://img.shields.io/badge/license-Free-green?style=for-the-badge)]()
+[![Platform](https://img.shields.io/badge/Platform-CentOS%207%2F8-blue?style=for-the-badge)]()
+[![Support](https://img.shields.io/badge/Support-10+%20Exchanges-orange?style=for-the-badge)]()
+
+**🚀 全自动套利 | 💰 高额返佣 | 🔒 本地部署**
+
+</div>
+
+---
+
+## 📖 目录
+
+- [项目简介](#项目简介)
+- [核心功能](#✨-核心功能)
+- [系统要求](#-系统要求)
+- [快速安装](#-快速安装)
+- [开始使用](#-开始使用)
+- [官方返佣](#🎁-官方高额返佣)
+- [详细配置](#🔧-详细配置指南)
+- [常见问题](#❓-常见问题)
+- [联系我们](#📞-联系我们)
+- [风险提示](#⚠️-风险提示)
+
+---
+
+## 项目简介
+
+CBB超级套利免费版是一套专业的虚拟货币跨市场对冲套利系统，支持多种套利策略，包括现货与现货、现货与合约、合约与合约之间的对冲套利。系统提供24小时行情监控、自动化交易、风险控制等功能。
+
+## ✨ 核心功能
+
+<table>
+<tr>
+<td width="50%">
+
+### 🎯 多策略套利
+- **现货 vs 现货套利**（现现套利）
+- **现货 vs 合约套利**（期现套利）
+- **合约 vs 合约套利**（期期套利）
+- **多交易所跨市场套利**
+
+</td>
+<td width="50%">
+
+### 📊 智能监控
+- 24小时实时行情监控
+- 自动筛选优质交易对
+- 价差、交易量、波动率分析
+- 资金费率实时追踪
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🔒 资产管理
+- 实时账户资产监控
+- 自动借币/还币管理
+- 借币利息自动清算
+- 持仓风险管理
+
+</td>
+<td width="50%">
+
+### ⚡ 风险控制
+- 临近强平自动减仓
+- 单腿超时清仓
+- 浮亏振幅监控
+- 梯度清仓配置
+
+</td>
+</tr>
+</table>
+
+---
+
+## 💻 系统要求
+
+### 服务器要求
+- **操作系统**：CentOS 7.x 或 CentOS 8.x
+- **硬件配置**：最低2核2G（推荐更高配置）
+- **网络要求**：独立公网IP服务器
+- **推荐云服务商**：
+  - 亚马逊云 (AWS)
+  - 阿里云 (Alibaba Cloud)
+  - 腾讯云 (Tencent Cloud)
+
+### 网络访问要求
+服务器需能直接访问各交易所官网，请确保网络环境符合要求。
+
+## 📦 快速安装
+
+### 步骤1：连接服务器
+使用 PuTTY 或其他 SSH 工具连接您的服务器。
+
+### 步骤2：执行安装命令
 ```bash
+# root用户直接执行
 rpm -ivh https://github.com/cbbquant/shdfree/releases/latest/download/cbbshdfree.rpm
-```
-注意事项：非root权限请在上述安装命令前加sudo，如下所示：
-```bash
+
+# 非root用户请使用sudo
 sudo rpm -ivh https://github.com/cbbquant/shdfree/releases/latest/download/cbbshdfree.rpm
 ```
-## 验证安装
-在服务器命令行中输入如下代码并回车：
+
+### 步骤3：验证安装
 ```bash
 systemctl status cbbshdfree
 ```
-如在命令行窗口看到“Active: active (running)”字样，则表示软件已正常运行<br/>
-本地电脑浏览器打开管理网址：
-```bash
+看到 `Active: active (running)` 表示安装成功。
+
+### 步骤4：访问管理界面
+在本地电脑浏览器中输入：
+```
 http://您的服务器公网IP:6680/
 ```
 
-## 检查可访问性
-在你本地电脑的浏览器中输入`http://您的服务器公网IP:6680/`，如果无法访问，则检查“云服务器安全组(防火墙)”和“操作系统防火墙”这两项，
-#### 1、云服务器安全组(防火墙)
-登录云服务器控制台，确保云服务器所在安全组(防火墙)开放了6680端口
-#### 2、操作系统防火墙
-在云服务器安全组(防火墙)确认已开放了6680端口后，如果仍然无法正常访问，请在操作系统防火墙中开放6680端口，具体方法请查阅搜索引擎解决。
+## 🚀 开始使用
 
-# 开始使用
-在您本地电脑的浏览器中输入`http://您的服务器公网IP:6680/`，如果无法打开相应网址，请重新执行“验证安装”和“检查可访问性”这两个条目，软件初始登录时，未配置任何登录账户，登录时的登录选项请选择“通讯密钥”登录，默认密码为123456，登录后请立即修改通讯密钥，最后在软件中的“通用配置”-->“软件授权”里，登录您的邮箱即可开始使用，登录邮箱仅为方便开发者统计数据，不影响软件的免费使用。
-# 支持的交易所
-|名称|交易所代码|类型|折扣|注册|
-| :- | :- | :- | :- | :- |
-| 币安现货|ba|现货|20%|[注册账户](https://accounts.binance.com/register?ref=HE58BXUN)|
-| 币安USDT永续|bac|永续合约|20%|[注册账户](https://accounts.binance.com/register?ref=HE58BXUN)|
-| 币安USDC永续|bab|永续合约|20%|[注册账户](https://accounts.binance.com/register?ref=HE58BXUN)|
-| 币安币本位永续|bap|永续合约|20%|[注册账户](https://accounts.binance.com/register?ref=HE58BXUN)|
-| 币安币本位交割|bas|交割合约|20%|[注册账户](https://accounts.binance.com/register?ref=HE58BXUN)|
-| 欧易现货|ok|现货|20%|[注册账户](https://www.okx.com/join/XCBBLA)|
-| 欧易USDT永续|okp|永续合约|20%|[注册账户](https://www.okx.com/join/XCBBLA)|
-| 欧易币本位永续|oks|永续合约|20%|[注册账户](https://www.okx.com/join/XCBBLA)|
-| 欧易USDT交割|oku|交割合约|20%|[注册账户](https://www.okx.com/join/XCBBLA)|
-| 欧易币本位交割|okc|交割合约|20%|[注册账户](https://www.okx.com/join/XCBBLA)|
-| Bybit现货|by|现货|33%|[注册账户](https://partner.bybit.com/b/cbbla)|
-| BybIT永续USDT|byu|永续合约|33%|[注册账户](https://partner.bybit.com/b/cbbla)|
-| BybIT永续USDC|byp|永续合约|33%|[注册账户](https://partner.bybit.com/b/cbbla)|
-| 火必现货|hb|现货|---|[注册账户](https://www.htx.com/invite/zh-cn/1f?invite_code=cbbla)|
-| 火必USDT永续|hbp|永续合约|---|[注册账户](https://www.htx.com/invite/zh-cn/1f?invite_code=cbbla)|
-| Gate现货|gt|现货|20%|[注册账户](https://www.gate.com/share/cbblaxit)|
-| Gate永续USDT|gtc|永续合约|20%|[注册账户](https://www.gate.com/share/cbblaxit)|
-| KuCoin现货|kc|现货|---|[注册账户](https://www.kucoin.com/)|
-| KuCoin永续USDT|kcp|永续合约|---|[注册账户](https://www.kucoin.com/)|
-| KuCoin永续USDC|kcc|永续合约|---|[注册账户](https://www.kucoin.com/)|
-| BitGet现货|bg|现货|20%|[注册账户](https://partner.bitget.com/bg/cbbla)|
-| BitGet永续USDT|bgu|永续合约|20%|[注册账户](https://partner.bitget.com/bg/cbbla)|
-| BitGet永续USDC|bgc|永续合约|20%|[注册账户](https://partner.bitget.com/bg/cbbla)|
-| HyperLiquid永续USDC|hpc|永续合约|---|[注册账户](https://app.hyperliquid.xyz/)|
-| HashKey现货香港|hk|现货|---|[注册账户](https://www.hashkey.com/)|
-| Backpack现货|bp|现货|---|[注册账户](https://backpack.exchange/)|
-| Backpack永续USDC|bpc|永续合约|---|[注册账户](https://backpack.exchange/)|
-| Aster现货|at|现货|10%|[注册账户](https://www.asterdex.com/zh-CN/referral/301896)|
-| Aster永续USDT|atc|永续合约|10%|[注册账户](https://www.asterdex.com/zh-CN/referral/301896)|
-| Lighter永续USDC|ltc|永续合约|---|[注册账户](https://app.lighter.xyz/)|
+### 首次登录
+1. 访问 `http://您的服务器公网IP:6680/`
+2. 登录选项选择 **"通讯密钥"**
+3. 默认密码：**123456**
+4. **立即修改默认密码**（通用配置 → 通讯秘钥配置）
 
+### 软件授权
+1. 进入 **"通用配置" → "软件授权"**
+2. 登录您的邮箱（仅用于统计，不影响使用）
+3. 完成授权，开始使用
 
+### 网络配置检查
+如果无法访问管理界面，请检查：
+
+#### 1. 云服务器安全组
+- 登录云服务器控制台
+- 确保安全组开放 **6680端口**
+- 添加TCP 6680入站规则
+
+#### 2. 操作系统防火墙
+```bash
+# CentOS 7/8 开放端口命令
+sudo firewall-cmd --zone=public --add-port=6680/tcp --permanent
+sudo firewall-cmd --reload
+```
+
+## 🎁 官方高额返佣
+
+CBB官方与各大交易所达成合作，提供 **30%-60%** 的交易手续费返佣，显著降低交易成本，提高套利收益。
+
+### 返佣详情表
+
+| 交易所 | 返佣比例 | 邀请码 | 注册链接 |
+|--------|----------|--------|----------|
+| **Binance** | 永久次月减免20% | XIAOYI88 | [注册账户](https://www.binance.com/join?ref=XIAOYI88) |
+| **OKX** | 永久次月减免40% | XIAOYI88 | [注册账户](https://www.okx.com/join/XIAOYI88) |
+| **Bybit** | 永久自动减免45% | - | [注册账户](https://partner.bybit.com/b/tw00000033) |
+| **Bitget** | 永久自动减免45% | XIAOYI88 | [注册账户](https://partner.bitget.com/bg/xiaoyi88) |
+| **Gate** | 永久自动减免60% | XIAOYICB | [注册账户](https://www.gate.tv/share/xiaoyicb) |
+| **Kucoin** | 永久自动减免60% | XIAOYI88 | [注册账户](https://www.kucoin.com/r/af/XIAOYI88) |
+| **Huobi** | 永久自动减免58% | XIAOYI88 | [注册账户](https://www.htx.com.pk/invite/zh-cn/1h?invite_code=xiaoyi88) |
+| **Hyperliquid** | 永久自动减免4% | XIAOYI | [注册账户](https://app.hyperliquid.xyz/join/XIAOYI) |
+| **Backpack** | 永久自动减免35% | XIAOYI | [注册账户](https://backpack.exchange/join/xiaoyi) |
+| **Aster** | 永久自动减免10% | 431284 | [注册账户](https://www.asterdex.com/zh-CN/referral/431284) |
+
+### 📋 返佣说明
+
+#### 支付方式
+- **实时自返**：部分交易所直接返还到主账户
+- **次月返佣**：次月1-2个工作日内到账
+
+#### 注意事项
+1. 各交易所返佣政策可能调整，我们会同步更新
+2. **Binance、OKX**：单月返佣低于10U不支付
+3. **Bitget、Bybit、Gate、Huobi**：注册后需提供UID和邮箱进行后台设置
+4. 请使用上方专属邀请链接注册以获得返佣资格
+
+## 🔧 详细配置指南
+
+### 1. API 管理配置
+- **位置**：通用配置 → API管理
+- **支持交易所**：Binance、OKX、Bybit、Bitget等10+交易所
+- **API权限要求**：
+  - 只读权限
+  - 交易权限
+  - **无需提币权限**
+
+### 2. 交易所API设置要点
+
+#### 币安交易所
+1. **合约设置**：切换为双向持仓模式
+2. **开通杠杆账户**：必须操作（生成杠杆交易权限）
+   - 进入钱包 → 杠杆账户
+   - 划转少量资金激活
+3. **API创建**：勾选"启用现货及杠杆交易"
+
+#### Bybit交易所
+- 统一账户模式支持
+- API需启用交易权限
+
+#### Hyperliquid交易所（特殊配置）
+1. 使用专属链接注册：`https://app.hyperliquid.xyz/join/CBB`
+2. **Apikey**：填写交易所钱包地址
+3. **ApiSecret**：填写私钥
+
+### 3. 套利模板配置
+- **位置**：模板管理
+- **获取方式**：联系销售客服获取最新模板
+- **更新频率**：模板随行情变化和软件更新定期优化
+
+### 4. 关键参数说明
+
+#### 基本参数
+- **结算币**：对冲赚取的币种
+- **手续费率**：按实际费率填写（做多/做空、开仓/平仓）
+- **对冲差价**：开仓要求的价差百分比
+- **单侧对冲总额**：单边最大交易额度
+
+#### 风险控制参数
+- **临近强平减仓**：价格接近强平价时自动减仓
+- **浮亏振幅清仓**：达到设定亏损幅度强制清仓
+- **单腿超时清仓**：单腿持仓超时自动平仓
+- **闲置自动关闭**：长时间不满足条件自动停止
+
+#### 高级功能
+- **划转盈利到对手**：盈利方利润划转至亏损方
+- **净资金费保持**：锁定资金费不清仓
+- **钉钉提醒**：实时开仓提醒和价差监控
+
+### 5. 钉钉差价提醒设置
+
+#### 创建钉钉机器人
+1. 下载钉钉电脑客户端
+2. 创建内部群聊
+3. 群设置 → 智能群助手 → 添加机器人
+4. 选择"自定义"机器人
+5. 设置机器人名称和安全设置
+
+#### 软件配置
+1. 进入"通用设置 → 钉钉提醒配置"
+2. 填写获取的Access Token和Secret
+3. 如需差价提醒，在"行情监控系统 → 差价提醒配置"中设置
+
+## ⚙️ 高级功能
+
+### 1. 手动录入交易对
+- **位置**：主系统 → 通用配置 → 交易对管理 → 手动录入
+- **适用场景**：
+  - 新上架币种
+  - API无法读取的交易对
+  - 盘前币种对冲
+- **风险提示**：新币体量小，被操控可能性大，确保足够保证金
+
+### 2. 添加映射
+#### 基础币等价映射
+- **位置**：主系统 → 通用配置 → 基础币等价映射
+- **用途**：解决同一币种在不同市场名称不同的问题
+- **示例**：币安现货XEC = 合约1000XEC（比例1000:1）
+
+#### 结算币等价映射
+- **位置**：主系统 → 通用配置 → 结算币等价映射
+- **用途**：实现同币种不同结算币的对冲
+- **示例**：USDT:USDC = 1:1
+
+### 3. API删除操作
+当API被引用时无法直接删除，需要：
+1. 暂停使用该API的所有交易对
+2. 删除引用该API的套利模板
+3. 最后删除API账户
+
+### 4. 挂起功能
+- **作用**：临时暂停交易
+- **执行方案**：
+  - 仅禁止开仓
+  - 禁止开平仓（不影响临近强平减仓）
+- **配置位置**：通用配置 → 全局参数配置
+
+### 5. 软件更新与重启
+- **位置**：通用配置 → 软件更新及重启
+- **建议**：定期更新以获得最新功能和优化
+
+## ❓ 常见问题
+
+<details>
+<summary><b>Q1: 软件是永久免费的吗？</b></summary>
+
+是的，CBB超级套利免费版完全免费使用，无功能限制。
+
+</details>
+
+<details>
+<summary><b>Q2: 需要什么样的服务器？</b></summary>
+
+最低配置：2核2G，CentOS 7/8系统，独立公网IP。推荐使用阿里云、腾讯云等云服务器。
+
+</details>
+
+<details>
+<summary><b>Q3: 如何获得交易所返佣？</b></summary>
+
+使用我们提供的专属邀请链接注册交易所账户，部分交易所需要提供UID和邮箱进行后台设置。
+
+</details>
+
+<details>
+<summary><b>Q4: API安全吗？</b></summary>
+
+完全安全。API只需交易和读取权限，不需要提币权限。所有数据存储在您自己的服务器上。
+
+</details>
+
+<details>
+<summary><b>Q5: 套利收益如何计算？</b></summary>
+
+收益 = 价差收益 - 手续费 - 资金成本。具体收益受市场波动、资金量、策略参数等多种因素影响。
+
+</details>
+
+<details>
+<summary><b>Q6: 遇到技术问题怎么办？</b></summary>
+
+1. 查看本文档和软件内置帮助
+2. 检查参数配置是否正确
+3. 联系技术支持或加入用户群组
+
+</details>
+
+<details>
+<summary><b>Q7: 支持哪些交易所？</b></summary>
+
+目前支持10+主流交易所，包括Binance、OKX、Bybit、Bitget、Gate、Kucoin、Huobi、Hyperliquid、Backpack、Aster等。
+
+</details>
+
+<details>
+<summary><b>Q8: 如何设置风险控制？</b></summary>
+
+软件提供多层次风控：
+- 临近强平自动减仓
+- 浮亏振幅监控
+- 梯度清仓配置
+- 单腿超时处理
+建议根据自身风险承受能力合理配置参数。
+
+</details>
+
+## 📞 联系我们
+
+### 技术支持
+- **文档中心**：持续更新使用教程和最佳实践
+- **用户社群**：经验交流与问题讨论
+- **客服支持**：获取最新模板和技术指导
+
+### 重要提示
+1. 定期备份配置文件
+2. 关注软件更新通知
+3. 合理设置风险参数
+4. 使用模拟账户熟悉操作
+
+## ⚠️ 风险提示
+
+### 投资风险
+1. **市场风险**：加密货币市场波动剧烈，存在亏损可能
+2. **系统风险**：技术故障、网络延迟可能影响交易
+3. **流动性风险**：低流动性币种可能出现滑点或无法成交
+4. **政策风险**：各国监管政策变化可能影响交易
+
+### 使用建议
+1. **小额试水**：初期使用小资金测试
+2. **分散投资**：不要将所有资金投入单一策略
+3. **风险控制**：合理设置止损和风控参数
+4. **持续学习**：深入了解套利原理和市场动态
+
+### 免责声明
+本项目仅供学习和研究使用，不构成投资建议。用户需自行承担使用软件进行交易的所有风险和后果。请谨慎决策，理性投资。
+
+---
+
+<div align="center">
+
+### 🎯 开始您的量化套利之旅
+
+**稳定收益 | 智能风控 | 专业工具**
+
+---
+
+**如果CBB超级套利对您有帮助，请给我们一个 ⭐️ 支持！**
+
+**[⬆ 返回顶部](#CBB超级套利免费版)**
+
+</div>
