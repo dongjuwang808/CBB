@@ -159,16 +159,16 @@ CBB官方与各大交易所达成合作，提供 **30%-60%** 的交易手续费�
 
 | 交易所 | 返佣比例 | 邀请码 | 注册链接 |
 |--------|----------|--------|----------|
-| **Binance** | 永久次月减免20% | XIAOYI88 | [注册账户](https://www.binance.com/join?ref=XIAOYI88) |
-| **OKX** | 永久次月减免40% | XIAOYI88 | [注册账户](https://www.okx.com/join/XIAOYI88) |
-| **Bybit** | 永久自动减免45% | - | [注册账户](https://partner.bybit.com/b/tw00000033) |
-| **Bitget** | 永久自动减免45% | XIAOYI88 | [注册账户](https://partner.bitget.com/bg/xiaoyi88) |
-| **Gate** | 永久自动减免60% | XIAOYICB | [注册账户](https://www.gate.tv/share/xiaoyicb) |
+| **Binance** | 自动时时返20% | CBB99 | [注册账户](https://www.marketwebb.me/join?ref=CBB99) |
+| **OKX** | 自动时时返20% | CBB99 | [注册账户](https://www.firgrouxywebb.com/join/CBB99) |
+| **Bybit** | 自动时时返33% | - | [注册账户](https://partner.bybit.com/b/150287) |
+| **Bitget** | 次日三点自动返30% | CBB99 | [注册账户](https://partner.hdmune.cn/bg/jjpa9kgd) |
+| **Gate** | 自动时时返40% | CBBCBBBB | [注册账户](https://www.gatesite.store/share/CBB99) |
 | **Kucoin** | 永久自动减免60% | XIAOYI88 | [注册账户](https://www.kucoin.com/r/af/XIAOYI88) |
-| **Huobi** | 永久自动减免58% | XIAOYI88 | [注册账户](https://www.htx.com.pk/invite/zh-cn/1h?invite_code=xiaoyi88) |
-| **Hyperliquid** | 永久自动减免4% | XIAOYI | [注册账户](https://app.hyperliquid.xyz/join/XIAOYI) |
-| **Backpack** | 永久自动减免35% | XIAOYI | [注册账户](https://backpack.exchange/join/xiaoyi) |
-| **Aster** | 永久自动减免10% | 431284 | [注册账户](https://www.asterdex.com/zh-CN/referral/431284) |
+| **Huobi** | 自动时时返30% | XIAOYI88 | [注册账户](https://www.htx.com.pk/invite/zh-cn/1h?invite_code=yvvjb223) |
+| **Hyperliquid** | 永久自动减免4% | XIAOYI | [注册账户](https://app.hyperliquid.xyz/join/CBB) |
+| **Backpack** | 永久自动减免30% | XIAOYI | [注册账户](https://backpack.exchange/join/vhdw3njj) |
+| **Aster** | 永久自动减免10% | f0627b | [注册账户](https://www.asterdex.com/zh-CN/referral/f0627b) |
 
 ### 📋 返佣说明
 
