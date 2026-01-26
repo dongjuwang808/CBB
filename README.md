@@ -7,7 +7,6 @@
 [![GitHub](https://img.shields.io/badge/GitHub-CBB超级套利-blue?style=for-the-badge&logo=github)](https://github.com/cbbquant/shdfree)
 [![License](https://img.shields.io/badge/license-Free-green?style=for-the-badge)]()
 [![Platform](https://img.shields.io/badge/Platform-CentOS%207%2F8-blue?style=for-the-badge)]()
-[![Support](https://img.shields.io/badge/Support-10+%20Exchanges-orange?style=for-the-badge)]()
 
 **🚀 全自动套利 | 💰 高额返佣 | 🔒 本地部署**
 
@@ -33,8 +32,6 @@
 ## 项目简介
 
 本套利系统是一套虚拟货币不同市场间的对冲套利系统，支持现货与现货的对冲套利（现现套利）、现货与合约的对冲套利（期现套利）以及合约与合约的对冲套利（期期套利）。
-行情监控功能24小时监控并筛选符合条件的套利交易对，分析币种的合约与现货价差、交易量、波动率及资金费率等关键数据。
-资产管理功能负责实时监控账户资产与持仓状况，可提前借币并自动进行借币利息的清算与执行还币操作。
 
 ## ✨ 核心功能
 
